@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeu de Stratégie : La Moyenne 0.8</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Jeu de Stratégie</h1>
+    <p>Atteignez la moyenne multipliée par 0.8</p>
+</header>
+
+<main class="container">
+
+    <!-- Écran 1 : Configuration -->
+    <section id="screen-setup" class="active">
+        <h2>Configuration de la partie</h2>
+        <div class="form-group">
+            <!-- Le min est fixé à 1 pour garantir au moins 1 humain -->
+            <label for="player-count">Combien de joueurs humains participent ? (1 à 5)</label>
+            <input type="range" id="player-count" min="1" max="5" value="1" oninput="updateCountLabel(this.value)">
+            <p id="count-display" style="margin-top:0.5rem; color:var(--primary)">1 Joueur</p>
+        </div>
+        <button onclick="goToRegistration()">Continuer</button>
+    </section>
+
+    <!-- Écran 2 : Inscription -->
+    <section id="screen-registration">
+        <h2>Inscription des Joueurs</h2>
+        <div id="registration-forms"></div>
+        <button onclick="startGame()">Commencer la partie</button>
+    </section>
+
+    <!-- Écran 3 : Jeu (Manche) -->
+    <section id="screen-game">
+        <div class="rules-box">
+            <h3>Règles Actives</h3>
+            <ul id="active-rules-list">
+                <!-- Rempli par JS -->
+            </ul>
+        </div>
+
+        <div class="timer-display" id="timer">03:00</div>
+        <p style="text-align:center; color:#aaa;">Entrez un chiffre entre 0 et 100</p>
+
+        <div class="player-grid" id="game-player-grid">
+            <!-- Cartes joueurs générées par JS -->
+        </div>
+
+        <div style="text-align: center;">
+            <button class="success" onclick="submitChoices()">Valider les choix</button>
+        </div>
+    </section>
+
+    <!-- Écran 4 : Résultats de la manche -->
+    <section id="screen-results">
+        <h2>Résultats de la Manche</h2>
+        <div class="result-details">
+            <p>Moyenne des choix : <span id="res-avg" class="highlight">--</span></p>
+            <p>Objectif (Moyenne x 0.8) : <span id="res-target" class="highlight">--</span></p>
+            <hr style="border-color:#444; margin: 1rem 0;">
+            <p id="res-winner-msg" style="font-size: 1.2rem; margin-bottom: 1rem;">--</p>
+        </div>
+        
+        <div class="player-grid" id="result-player-grid">
+            <!-- Détails par joueur -->
+        </div>
+
+        <button onclick="nextRound()">Manche Suivante</button>
+    </section>
+
+    <!-- Écran 5 : Fin du jeu -->
+    <section id="screen-gameover">
+        <h2 style="color:var(--success)">Fin de la partie !</h2>
+        <div style="text-align: center; margin: 2rem 0;">
+            <p style="font-size: 1.2rem;">Le grand vainqueur est :</p>
+            <h1 id="winner-name" style="font-size: 3rem; color: var(--primary); margin: 1rem 0;">--</h1>
+        </div>
+        <button onclick="location.reload()">Rejouer</button>
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
